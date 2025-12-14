@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Evangelical Presbyterian JHS, Chereponi — Alumni Tribute</title>
+  <meta name="description" content="Celebrating the legacy and future of our alma mater.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div class="brand-wrap">
+        <h1 class="brand">Evangelical Presbyterian JHS, Chereponi</h1>
+        <p class="tagline">An alumni tribute</p>
+      </div>
+      <nav class="meta">
+        <span class="anniversary">&bull; Anniversary Celebration &bull;</span>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h2>Evangelical Presbyterian JHS, Chereponi</h2>
+      <p class="lead">A tribute to our alumni — honoring generations of dedication and community.</p>
+      <div class="hero-actions">
+        <button id="celebrateBtn" class="btn">Celebrate</button>
+        <a class="btn ghost" href="#generations">Explore Generations</a>
+      </div>
+    </section>
+
+    <section id="generations" class="generations">
+      <h3 class="section-title">Generations</h3>
+      <div id="generationCards" class="cards" aria-live="polite">
+        <!-- JavaScript will populate generation cards here -->
+      </div>
+    </section>
+
+    <section id="alumni" class="alumni-section">
+      <h3 class="section-title">Share a Memory</h3>
+      <form id="alumniForm" class="alumni-form" novalidate>
+        <div class="form-row">
+          <label for="fullName">Full name <span aria-hidden="true">*</span></label>
+          <input id="fullName" name="fullName" type="text" required maxlength="80" placeholder="Your full name">
+        </div>
+
+        <div class="form-row">
+          <label for="batchYear">Batch year <span aria-hidden="true">*</span></label>
+          <input id="batchYear" name="batchYear" type="number" required min="1900" max="2099" placeholder="e.g. 2010">
+        </div>
+
+        <div class="form-row">
+          <label for="message">Short message <span aria-hidden="true">*</span></label>
+          <textarea id="message" name="message" required maxlength="150" placeholder="150 characters max" rows="3"></textarea>
+          <div class="help"><span id="charsLeft">150</span> characters remaining</div>
+        </div>
+
+        <div class="form-row">
+          <label for="photo">Optional photo</label>
+          <div class="photo-controls">
+            <button type="button" id="photoBtn" class="btn ghost">Choose photo</button>
+            <input id="photo" name="photo" type="file" accept="image/*" class="file-input-hidden" aria-hidden="true">
+          </div>
+          <div class="help">Choose from device storage, gallery, or files on your phone.</div>
+          <div id="photoPreview" class="photo-preview" aria-hidden="true"></div>
+        </div>
+
+        <div class="form-row actions">
+          <button type="submit" class="btn">Submit</button>
+          <button type="reset" class="btn ghost">Reset</button>
+        </div>
+        <div id="formMessage" class="form-message" role="status" aria-live="polite"></div>
+      </form>
+
+      <div id="submissions" class="submissions">
+        <h4 class="section-subtitle">Recent tributes</h4>
+        <div id="submissionList" class="cards"></div>
+      </div>
+      
+      <div id="photos" class="photos-section">
+        <h4 class="section-subtitle">Photo Gallery</h4>
+        <div id="photoGallery" class="photo-gallery" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <p>&copy; <span id="year"></span> Your Alma Mater. All rights reserved.</p>
+      <p class="small">Made with care for the anniversary.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
